@@ -28,6 +28,25 @@ export default function Teaching() {
             ))}
           </ul>
         </div>
+
+        <div className={`${styles.card} ${styles.past}`}>
+          <div className={styles.cardLabel}>Workshops &amp; Training</div>
+          <ul className={styles.courseList}>
+            {teaching.workshops.map((w) => (
+              <li key={w.name} className={styles.courseItem}>
+                <a
+                  href={w.link}
+                  className={styles.workshopLink}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {w.name} ↗
+                </a>
+                <span className={styles.courseLevel}>{w.meta}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       <div className={styles.notes}>

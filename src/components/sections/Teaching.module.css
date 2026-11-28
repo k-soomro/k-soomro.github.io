@@ -48,6 +48,18 @@
   line-height: 1.3;
 }
 
+.workshopLink {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--purple-accent);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.workshopLink:hover {
+  text-decoration: underline;
+}
+
 .courseLevel {
   font-size: 0.74rem;
   color: var(--purple-mid);

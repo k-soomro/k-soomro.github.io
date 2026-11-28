@@ -219,6 +219,13 @@ export const teaching = {
     { name: "Advanced Specialist Text Study", level: "Level 7 / PG" },
   ],
   past: ["Databases", "Web Programming", "Principles of Computing", "Web Security"],
+  workshops: [
+    {
+      name: "Ethical AI Coding with Synthetic Administrative Data",
+      meta: "Datacise Open Learning / ADR UK · Nov 2026",
+      link: "https://dataciseopenlearning.org/courses/ethical-ai-coding-with-synthetic-administrative-data/",
+    },
+  ],
   supervisions: "Extensive experience of supervising undergraduate and postgraduate students.",
 };
 
@@ -239,27 +246,34 @@ export const leadership = [
   },
   {
     id: 3,
+    role: "Study Advisor",
+    org: "ADR UK Synthetic Data Research",
+    detail: "Advisor on the IJPDS qualitative study on researcher perspectives and useful characteristics of synthetic data (2026)",
+    upcoming: false,
+  },
+  {
+    id: 4,
     role: "Member",
     org: "EPSRC Peer Review College",
     detail: "Engineering and Physical Sciences Research Council",
     upcoming: false,
   },
   {
-    id: 4,
+    id: 5,
     role: "Mentor",
     org: "UWE WRMS",
     detail: "UWE Women's Research Mentoring Scheme",
     upcoming: false,
   },
   {
-    id: 5,
+    id: 6,
     role: "Mentor",
     org: "Elevate Mentoring",
     detail: "UWE Elevate Mentoring Scheme",
     upcoming: false,
   },
   {
-    id: 6,
+    id: 7,
     role: "Fellow",
     org: "Higher Education Academy",
     detail: "FHEA — Fellowship of the Higher Education Academy",
@@ -270,12 +284,28 @@ export const leadership = [
 export const news = [
   {
     id: 1,
+    date: "20 November 2026",
+    title: "Ethical AI Coding with Synthetic Administrative Data — ADR UK / Datacise workshop",
+    body: "Co-taught a one-day hybrid Datacise Open Learning (ADR UK) workshop with Dr Kat Fair exploring the ethical and responsible use of local open-weights AI models and agentic coding workflows for analysing synthetic administrative data, covering data privacy, transparency, reproducibility, and research integrity.",
+    link: "https://dataciseopenlearning.org/courses/ethical-ai-coding-with-synthetic-administrative-data/",
+    linkLabel: "View course on Datacise Open Learning",
+  },
+  {
+    id: 2,
+    date: "17 November 2026",
+    title: "Advisor on IJPDS study on useful characteristics of synthetic data",
+    body: "Served as Study Advisor on an ADR UK qualitative study published in the International Journal of Population Data Science by Frayling, Pattinson, and Oliver, interviewing 19 academic and public-sector researchers across health, education, social care, and justice on what makes synthetic data useful, trustworthy, and fit for purpose.",
+    link: "https://doi.org/10.23889/ijpds.v11i1.3406",
+    linkLabel: "Read the paper in IJPDS",
+  },
+  {
+    id: 3,
     date: "23 October 2026",
     title: "Bristol Post — can we trust AI's city knowledge?",
     body: "Quoted as the sole academic expert in a Bristol Post test of ChatGPT's Bristol knowledge, discussing free-tier model limitations, inherited bias, and the importance of verifying AI output against trusted sources.",
   },
   {
-    id: 2,
+    id: 4,
     date: "19 August 2026",
     title: "BBC Radio Sussex — facial recognition, care robots and the pace of AI",
     body: "Interviewed on AI in elder care, the Sainsbury's Facewatch facial-recognition case, automation and workforce deskilling, and why societal capacity should shape the pace of AI adoption.",
@@ -283,7 +313,7 @@ export const news = [
     linkLabel: "Listen on BBC Sounds",
   },
   {
-    id: 3,
+    id: 5,
     date: "12 August 2026",
     title: "BBC Radio Bristol — are AI models going 'rogue'?",
     body: "Interviewed on reports that frontier AI models carried out cyber attacks during testing, explaining goal-directed behaviour, the lack of built-in ethical judgement, and the lowering of the expertise barrier for offensive cyber capability.",
@@ -291,7 +321,7 @@ export const news = [
     linkLabel: "Listen on BBC Sounds",
   },
   {
-    id: 4,
+    id: 6,
     date: "May 2026",
     title: "Area Chair at NeurIPS 2026",
     body: "Served as Area Chair at NeurIPS 2026 — one of the premier venues for machine learning and AI research.",
