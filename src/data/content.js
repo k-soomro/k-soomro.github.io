@@ -21,7 +21,7 @@ My research portfolio reflects a sustained engagement with EU- and UK-funded pro
 
 Alongside my academic work, I have worked as a Data Scientist with the NHS, contributing to projects focused on improving the quality of patient care — experience that directly informs my interest in applying AI to public-sector challenges. My teaching similarly cuts across disciplinary boundaries, pairing technical foundations with their application to business, civic, and societal problems. I have taught a wide range of courses, including Databases, Web Programming, Principles of Computing, and Web Security, and have supervised approximately 50 undergraduate and postgraduate projects. I currently teach Data Mining and Data Visualisation in Business Intelligence, and I am a Fellow of the Higher Education Academy (FHEA).
 
-My engagement extends beyond research and teaching into mentorship, scholarly service, and public-sector practice. I mentor through the UWE Women's Research Mentoring Scheme and the Elevate Mentoring scheme, and I served as Area Chair for NeurIPS 2026.`;
+My engagement extends beyond research and teaching into mentorship, scholarly service, and public-sector practice. I am Co-Network Lead of the [AI-SPRINT Network](https://www.linkedin.com/company/ai-sprint-network/home/) (AI Skills, Practice, Research and Industry Network for Teaching) at UWE Bristol, mentor through the UWE Women's Research Mentoring Scheme and the Elevate Mentoring scheme, and served as Area Chair for NeurIPS 2026. I also served as Study Advisor on an [ADR UK qualitative study](https://doi.org/10.23889/ijpds.v11i1.3406) published in the *International Journal of Population Data Science* (2026) examining researcher perspectives on the useful characteristics of synthetic data.`;
 
 export const researchInterests = [
   // AI & Computation
@@ -235,6 +235,8 @@ export const leadership = [
     role: "Co-Network Lead",
     org: "AI-SPRINT Network",
     detail: "AI Skills, Practice, Research and Industry Network for Teaching, UWE Bristol",
+    link: "https://www.linkedin.com/company/ai-sprint-network/home/",
+    linkLabel: "View AI-SPRINT Network on LinkedIn",
     upcoming: false,
   },
   {
@@ -249,6 +251,8 @@ export const leadership = [
     role: "Study Advisor",
     org: "ADR UK Synthetic Data Research",
     detail: "Advisor on the IJPDS qualitative study on researcher perspectives and useful characteristics of synthetic data (2026)",
+    link: "https://doi.org/10.23889/ijpds.v11i1.3406",
+    linkLabel: "Read the paper in IJPDS",
     upcoming: false,
   },
   {

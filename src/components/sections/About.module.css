@@ -6,6 +6,16 @@
   margin-bottom: 1.5rem;
 }
 
+.link {
+  color: var(--purple-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

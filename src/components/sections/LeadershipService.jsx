@@ -19,6 +19,16 @@ export default function LeadershipService() {
                 )}
               </div>
               <div className={styles.detail}>{item.detail}</div>
+              {item.link && (
+                <a
+                  href={item.link}
+                  className={styles.link}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.linkLabel || 'Learn more'} ↗
+                </a>
+              )}
             </div>
           </div>
         ))}

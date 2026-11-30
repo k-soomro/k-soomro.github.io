@@ -72,3 +72,16 @@
   font-size: 0.82rem;
   color: var(--text-mid);
 }
+
+.link {
+  display: inline-block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--purple-accent);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
