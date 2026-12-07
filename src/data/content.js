@@ -124,6 +124,16 @@ export const publications = [
   {
     id: 1,
     year: 2026,
+    title: "Human Identification at a Distance: Challenges, Methods and Results on the Competition HID 2026",
+    authors:
+      "Ma, J., Wang, J., Xu, Z., Liu, K., Liu, N., Rashidunnabi, M., Du, H., Soomro, K., Yu, J., Ben, X., Chen, Z., Fang, L., Hambarde, K. A., Ananna, F. F., Xin, J., Wong, X., Zhu, Y., Zhou, J., Neves, J. C., Zhang, S., Chen, L., Deng, H., Xiong, H., Lopes, V., Kang, W., Feng, B., Proenca, H., Huang, Y., Marin-Jimenez, M. J., Wang, L., Hassan, F. M., Rahman Ahad, M. A., & Yu, S.",
+    venue: "2026 IEEE International Joint Conference on Biometrics (IJCB), pp. 1–10",
+    doi: "https://doi.org/10.1109/IJCB69177.2026.11800888",
+    type: "conference",
+  },
+  {
+    id: 2,
+    year: 2026,
     title: "Leveraging LLMs for Smart Cities qualitative data analysis",
     authors: "Covato, E., Soomro, K., Khan, Z., Bilal, M., Cormack, R., & Green, S.",
     venue: "Concurrency and Computation: Practice and Experience, 38(3), e70547",
@@ -131,7 +141,7 @@ export const publications = [
     type: "journal",
   },
   {
-    id: 2,
+    id: 3,
     year: 2025,
     title:
       "TEMSET-24K: Densely annotated dataset for indexing multipart endoscopic videos using surgical timeline segmentation",
@@ -142,7 +152,7 @@ export const publications = [
     type: "journal",
   },
   {
-    id: 3,
+    id: 4,
     year: 2025,
     title:
       "Gamifying engagement in spatial crowdsourcing: An exploratory mixed-methods study on gamification impact among university students",
@@ -152,7 +162,7 @@ export const publications = [
     type: "journal",
   },
   {
-    id: 4,
+    id: 5,
     year: 2025,
     title: "GREENGAGE-based Citizen Observatory White Book for public administration",
     authors:
@@ -162,7 +172,7 @@ export const publications = [
     type: "report",
   },
   {
-    id: 5,
+    id: 6,
     year: 2024,
     title: "Leveraging LLMs for smart cities qualitative data analysis",
     authors: "Covato, E., Soomro, K., Khan, Z., Bilal, M., Kirby, S., & Yiangou, T.",
@@ -171,7 +181,7 @@ export const publications = [
     type: "conference",
   },
   {
-    id: 6,
+    id: 7,
     year: 2023,
     title: "SIGNED: Smart cIty diGital twiN vErifiable data framework",
     authors: "Pervez, Z., Khan, Z., Ghafoor, A., & Soomro, K.",
@@ -180,7 +190,7 @@ export const publications = [
     type: "journal",
   },
   {
-    id: 7,
+    id: 8,
     year: 2023,
     title:
       "An evaluation into procalcitonin levels in full-term neonates managed for suspected early onset sepsis due to probable maternal intrapartum sepsis",
@@ -190,7 +200,7 @@ export const publications = [
     type: "journal",
   },
   {
-    id: 8,
+    id: 9,
     year: 2022,
     title:
       "An evaluation into the use of procalcitonin levels as a biomarker of bacterial sepsis to aid the management of intrapartum pyrexia and chorioamnionitis",
@@ -200,7 +210,7 @@ export const publications = [
     type: "journal",
   },
   {
-    id: 9,
+    id: 10,
     year: 2021,
     title:
       "The dynamics of procalcitonin in COVID-19 patients admitted to Intensive care unit — a multi-centre cohort study in the South West of England, UK",
