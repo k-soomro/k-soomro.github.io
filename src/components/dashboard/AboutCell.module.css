@@ -1,0 +1,150 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+}
+
+.pillToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--purple-faint);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.pillButton {
+  padding: 0.4rem 0.95rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pillButton:hover {
+  color: var(--text-primary);
+}
+
+.pillButton:focus-visible {
+  outline: 2px solid var(--purple-accent);
+  outline-offset: 2px;
+}
+
+.pillActive {
+  background: var(--bg-surface);
+  color: var(--purple-dark);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px rgba(20, 10, 50, 0.06);
+}
+
+:global([data-theme='dark']) .pillActive {
+  color: var(--text-primary);
+}
+
+/* At a Glance 2x2 Grid */
+.glanceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.glanceCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--purple-faint);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cardIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--purple-mid);
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+.cardBody {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Full Biography Prose */
+.prosePanel {
+  padding: 0.15rem 0.1rem;
+}
+
+.proseBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  max-width: 74ch;
+}
+
+.paragraph {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.inlineLink {
+  color: var(--purple-mid);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.inlineLink:hover {
+  color: var(--purple-accent);
+  text-decoration-color: var(--purple-accent);
+}
+
+.inlineEm {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
+@media (max-width: 700px) {
+  .glanceGrid {
+    grid-template-columns: 1fr;
+  }
+}

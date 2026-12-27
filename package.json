@@ -10,6 +10,7 @@
     "deploy": "vite build && echo 'Build output is in /docs — push to GitHub and enable Pages from /docs on main branch.'"
   },
   "dependencies": {
+    "lucide-react": "^1.96.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },

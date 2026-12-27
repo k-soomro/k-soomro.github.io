@@ -8,7 +8,7 @@ export const profile = {
   links: {
     scholar: "https://scholar.google.com/citations?hl=en&user=vxWLlqIAAAAJ",
     orcid: "https://orcid.org/0000-0002-6673-2277",
-    linkedin: "www.linkedin.com/in/kamran-soomro-b3b1266",
+    linkedin: "https://www.linkedin.com/in/kamran-soomro-b3b1266",
     uweProfile: "https://people.uwe.ac.uk/Person/KamranSoomro",
   },
 };
@@ -339,5 +339,44 @@ export const news = [
     date: "May 2026",
     title: "Area Chair at NeurIPS 2026",
     body: "Served as Area Chair at NeurIPS 2026 — one of the premier venues for machine learning and AI research.",
+  },
+];
+
+export const researchPillars = [
+  {
+    id: "ai",
+    label: "AI & Computation",
+    color: "var(--viz-1)",
+    topics: [
+      "Generative AI & Large Language Models",
+      "Deep Learning",
+      "Natural Language Processing",
+      "Knowledge Engineering & Representation",
+    ],
+  },
+  {
+    id: "urban",
+    label: "Data & Urban Science",
+    color: "var(--viz-2)",
+    topics: [
+      "Data Science",
+      "Big Data Analytics",
+      "Digital Twins",
+      "Smart Cities",
+      "Urban Informatics",
+      "Technology-Enhanced Urban Planning",
+      "Distributed & Cloud Computing",
+    ],
+  },
+  {
+    id: "governance",
+    label: "Society & Governance",
+    color: "var(--viz-3)",
+    topics: [
+      "Participatory Urban Governance",
+      "Digital Democracy & Citizen Participation",
+      "Civic Technology",
+      "Knowledge Management",
+    ],
   },
 ];

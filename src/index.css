@@ -1,71 +1,198 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+/* ============================================================
+   marimo Notebook Data Dashboard — Original Purple Palette (oklch 288)
+   Supports Light (default) and Dark ([data-theme="dark"]) modes
+   ============================================================ */
 
 :root {
-  --purple-dark:   oklch(0.20 0.10 288);
-  --purple-mid:    oklch(0.36 0.12 288);
+  /* Fonts — preserving original Manrope typography adapted for marimo */
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Original CV Website Purple Palette (hue 288) */
+  --purple-dark: oklch(0.20 0.10 288);
+  --purple-mid: oklch(0.36 0.12 288);
   --purple-accent: oklch(0.55 0.18 288);
-  --purple-light:  oklch(0.93 0.032 288);
-  --purple-faint:  oklch(0.976 0.013 288);
-  --text-dark:     oklch(0.16 0.018 288);
-  --text-mid:      oklch(0.44 0.016 288);
-  --text-light:    oklch(0.62 0.012 288);
-  --surface:       #ffffff;
-  --border:        oklch(0.905 0.020 288);
-  --sidebar-width: 300px;
+  --purple-light: oklch(0.93 0.032 288);
+  --purple-faint: oklch(0.976 0.013 288);
+
+  /* Marimo Accent Tokens mapped to Original Purple Palette */
+  --mo-green: oklch(0.47 0.175 288);
+  --mo-green-hover: oklch(0.20 0.10 288);
+  --mo-green-soft: oklch(0.93 0.032 288);
+  --mo-green-tint: oklch(0.958 0.022 288);
+  --mo-green-border: oklch(0.82 0.075 288);
+
+  /* Data Viz Palette — cohesive purple / indigo / amethyst family anchored in hue 288 */
+  --viz-1: oklch(0.50 0.18 288); /* Royal Violet (Journal / Horizon Europe) */
+  --viz-2: oklch(0.50 0.14 254); /* Indigo Cobalt (Conference / Horizon 2020) */
+  --viz-3: oklch(0.34 0.125 288); /* Deep Aubergine (Report / EU FP7) */
+  --viz-4: oklch(0.56 0.155 314); /* Amethyst Plum (Innovate UK / Workshop) */
+  --viz-5: oklch(0.63 0.125 276); /* Periwinkle Violet (British Council / Press) */
+
+  /* Surfaces */
+  --bg-canvas: oklch(0.976 0.013 288);
+  --bg-surface: #ffffff;
+  --bg-subtle: oklch(0.962 0.018 288);
+  --bg-hover: oklch(0.93 0.032 288);
+  --bg-code: oklch(0.978 0.012 288);
+  --bg-header: oklch(0.20 0.10 288);
+
+  /* Borders */
+  --border: oklch(0.905 0.020 288);
+  --border-strong: oklch(0.83 0.036 288);
+  --border-cell-hover: oklch(0.68 0.09 288);
+  --border-cell-active: oklch(0.55 0.18 288);
+
+  /* Text (exact original hue-288 neutrals) */
+  --text-primary: oklch(0.16 0.018 288);
+  --text-secondary: oklch(0.34 0.022 288);
+  --text-muted: oklch(0.44 0.016 288);
+  --text-faint: oklch(0.62 0.012 288);
+
+  /* Syntax Highlighting (Light — purple-harmonised) */
+  --syn-keyword: oklch(0.48 0.19 288);
+  --syn-func: oklch(0.45 0.14 250);
+  --syn-string: oklch(0.46 0.13 155);
+  --syn-number: oklch(0.52 0.16 55);
+  --syn-comment: oklch(0.56 0.016 288);
+  --syn-builtin: oklch(0.46 0.15 322);
+
+  /* Elevation & Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-cell: 0 1px 3px rgba(20, 10, 50, 0.04);
+  --shadow-cell-hover: 0 4px 18px rgba(20, 10, 60, 0.08);
+  --shadow-popover: 0 10px 26px rgba(20, 10, 60, 0.14);
+
+  /* Layout */
+  --header-height: 54px;
+  --statusbar-height: 28px;
+  --rail-width: 44px;
+  --sidebar-width: 268px;
 }
 
-*, *::before, *::after {
+[data-theme='dark'] {
+  --purple-dark: oklch(0.16 0.07 288);
+  --purple-mid: oklch(0.72 0.13 288);
+  --purple-accent: oklch(0.72 0.16 288);
+  --purple-light: oklch(0.26 0.065 288);
+  --purple-faint: oklch(0.20 0.045 288);
+
+  --mo-green: oklch(0.75 0.155 288);
+  --mo-green-hover: oklch(0.83 0.13 288);
+  --mo-green-soft: rgba(167, 139, 250, 0.18);
+  --mo-green-tint: rgba(167, 139, 250, 0.11);
+  --mo-green-border: rgba(167, 139, 250, 0.36);
+
+  --viz-1: oklch(0.73 0.16 288);
+  --viz-2: oklch(0.74 0.13 252);
+  --viz-3: oklch(0.58 0.15 288);
+  --viz-4: oklch(0.75 0.15 314);
+  --viz-5: oklch(0.82 0.10 276);
+
+  --bg-canvas: oklch(0.14 0.032 288);
+  --bg-surface: oklch(0.185 0.04 288);
+  --bg-subtle: oklch(0.225 0.048 288);
+  --bg-hover: oklch(0.27 0.058 288);
+  --bg-code: oklch(0.155 0.035 288);
+  --bg-header: oklch(0.15 0.065 288);
+
+  --border: oklch(0.285 0.052 288);
+  --border-strong: oklch(0.36 0.065 288);
+  --border-cell-hover: oklch(0.52 0.11 288);
+  --border-cell-active: oklch(0.72 0.16 288);
+
+  --text-primary: oklch(0.95 0.012 288);
+  --text-secondary: oklch(0.83 0.02 288);
+  --text-muted: oklch(0.68 0.022 288);
+  --text-faint: oklch(0.52 0.02 288);
+
+  --syn-keyword: #c4b5fd;
+  --syn-func: #7dd3fc;
+  --syn-string: #6ee7b7;
+  --syn-number: #fdba74;
+  --syn-comment: #7c7a96;
+  --syn-builtin: #f0abfc;
+
+  --shadow-cell: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --shadow-cell-hover: 0 4px 18px rgba(0, 0, 0, 0.42);
+  --shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  font-size: 15px;
 }
 
 body {
-  font-family: 'Manrope', sans-serif;
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  background: var(--surface);
-  color: var(--text-dark);
-  line-height: 1.6;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--purple-accent);
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 p {
   text-wrap: pretty;
 }
 
-/* Scroll reveal */
-.reveal-hidden {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+a {
+  color: var(--mo-green);
+  text-decoration: none;
 }
 
-.revealed {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+a:hover {
+  text-decoration: underline;
 }
 
-#root {
-  min-height: 100vh;
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+/* Custom scrollbar matching original purple hover */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--purple-accent);
+}
+
+/* Print support */
+@media print {
+  [data-no-print='true'] {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
 }
