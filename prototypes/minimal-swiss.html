@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr Kamran Soomro — Academic Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       Swiss Typographic Ledger — Hue 288 Palette (Light + Dark)
+       High data-ink ratio, pure whitespace, 1px hairline rules
+       ============================================================ */
+    :root {
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --purple-dark: oklch(0.20 0.10 288);
+      --purple-mid: oklch(0.36 0.12 288);
+      --purple-accent: oklch(0.55 0.18 288);
+      --purple-light: oklch(0.93 0.032 288);
+      --purple-faint: oklch(0.976 0.013 288);
+
+      --mo-green: oklch(0.47 0.175 288);
+      --mo-green-hover: oklch(0.20 0.10 288);
+
+      --viz-1: oklch(0.50 0.18 288);
+      --viz-2: oklch(0.50 0.14 254);
+      --viz-3: oklch(0.34 0.125 288);
+
+      --bg-canvas: oklch(0.976 0.013 288);
+      --bg-surface: #ffffff;
+      --border: oklch(0.905 0.020 288);
+      --border-strong: oklch(0.83 0.036 288);
+
+      --text-primary: oklch(0.16 0.018 288);
+      --text-secondary: oklch(0.34 0.022 288);
+      --text-muted: oklch(0.44 0.016 288);
+      --text-faint: oklch(0.62 0.012 288);
+    }
+
+    [data-theme='dark'] {
+      --purple-dark: oklch(0.16 0.07 288);
+      --purple-mid: oklch(0.72 0.13 288);
+      --purple-accent: oklch(0.72 0.16 288);
+      --purple-light: oklch(0.26 0.065 288);
+      --purple-faint: oklch(0.20 0.045 288);
+
+      --mo-green: oklch(0.75 0.155 288);
+      --mo-green-hover: oklch(0.83 0.13 288);
+
+      --viz-1: oklch(0.73 0.16 288);
+      --viz-2: oklch(0.74 0.13 252);
+      --viz-3: oklch(0.58 0.15 288);
+
+      --bg-canvas: oklch(0.14 0.032 288);
+      --bg-surface: oklch(0.185 0.04 288);
+      --border: oklch(0.285 0.052 288);
+      --border-strong: oklch(0.36 0.065 288);
+
+      --text-primary: oklch(0.95 0.012 288);
+      --text-secondary: oklch(0.83 0.02 288);
+      --text-muted: oklch(0.68 0.022 288);
+      --text-faint: oklch(0.52 0.02 288);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    a {
+      color: var(--mo-green);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+
+    a:hover {
+      color: var(--mo-green-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Centered Editorial Column */
+    .shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. Whisper-quiet Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-canvas);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .brand:hover {
+      color: var(--mo-green);
+      text-decoration: none;
+    }
+
+    .topnav {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .topnav a {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .topnav a:hover {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .topnav-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--border-strong);
+      align-self: center;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-size: 0.82rem;
+      color: var(--text-faint);
+      letter-spacing: 0.01em;
+    }
+
+    .theme-toggle:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-toggle .active-mode {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Section Rhythm (48px–64px) */
+    main {
+      padding-top: 56px;
+      padding-bottom: 72px;
+    }
+
+    section {
+      padding: 56px 0 0;
+      scroll-margin-top: 64px;
+    }
+
+    section:first-child {
+      padding-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-meta {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-faint);
+    }
+
+    /* 2. Identity & 4-Column Typographic KPI Strip */
+    .identity {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .identity h1 {
+      font-size: clamp(2rem, 4.4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .identity-role {
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .identity-affiliation {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .identity-credentials {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-faint);
+      margin-bottom: 20px;
+    }
+
+    .identity-lead {
+      max-width: 68ch;
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .bio-full {
+      max-width: 68ch;
+      margin-top: 14px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .bio-full p + p {
+      margin-top: 12px;
+    }
+
+    .bio-full[hidden] {
+      display: none;
+    }
+
+    .identity-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 18px;
+      font-size: 0.86rem;
+      margin-top: 16px;
+    }
+
+    .identity-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .bio-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .bio-toggle:hover {
+      color: var(--mo-green);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kpi-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-num {
+      font-size: clamp(2.1rem, 4vw, 2.85rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-faint);
+    }
+
+    /* 3. Minimalist Data Strip (2 columns, no boxes) */
+    .data-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      padding-top: 48px;
+    }
+
+    .strip-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .strip-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .strip-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-faint);
+    }
+
+    .chart-clear {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--mo-green);
+    }
+
+    .chart-clear:hover {
+      text-decoration: underline;
+    }
+
+    .tufte-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .tufte-bar-group {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .tufte-bar {
+      fill: var(--viz-1);
+      transition: opacity 0.15s ease;
+    }
+
+    .tufte-bar-group.is-dimmed .tufte-bar {
+      opacity: 0.25;
+    }
+
+    .tufte-bar-group:hover .tufte-bar,
+    .tufte-bar-group:focus-visible .tufte-bar {
+      opacity: 1;
+    }
+
+    .tufte-value {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      fill: var(--text-secondary);
+      text-anchor: middle;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tufte-year {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      fill: var(--text-muted);
+      text-anchor: middle;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tufte-bar-group.is-active .tufte-year,
+    .tufte-bar-group.is-active .tufte-value {
+      fill: var(--mo-green);
+      font-weight: 600;
+    }
+
+    /* Research Pillars */
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .pillar-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .pillar-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .pillar-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pillar-track {
+      width: 100%;
+      height: 3px;
+      background-color: var(--border);
+      margin-bottom: 8px;
+    }
+
+    .pillar-fill {
+      height: 3px;
+    }
+
+    .pillar-topics {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* 4. Ruled Publications Index */
+    .pub-controls {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .pub-filters {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .filter-link {
+      background: none;
+      border: none;
+      padding: 0 0 3px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .filter-link:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-link.is-active {
+      color: var(--text-primary);
+      font-weight: 600;
+      border-bottom-color: var(--mo-green);
+    }
+
+    .active-year-pill {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--mo-green);
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .active-year-pill:hover {
+      text-decoration: underline;
+    }
+
+    .search-input {
+      width: 240px;
+      max-width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-strong);
+      padding: 4px 0;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      outline: none;
+      border-radius: 0;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-faint);
+    }
+
+    .search-input:focus {
+      border-bottom-color: var(--mo-green);
+    }
+
+    /* Ruled Ledger Rows (Publications, Projects, Teaching, Service, News) */
+    .ledger {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .ledger-row--compact {
+      grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .ledger-key {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-key-sub {
+      display: block;
+      color: var(--text-faint);
+      font-size: 0.72rem;
+      margin-top: 2px;
+      text-transform: lowercase;
+    }
+
+    .ledger-val {
+      min-width: 0;
+    }
+
+    .entry-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .entry-authors {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+
+    .entry-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+    }
+
+    .entry-venue {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .entry-body {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .entry-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .teaching-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .teaching-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .teaching-item-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .teaching-item-level {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-faint);
+    }
+
+    .empty-state {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--mo-green);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-faint);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+      }
+
+      .data-strip {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .ledger-row,
+      .ledger-row--compact {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .ledger-key-sub {
+        display: inline;
+        margin-left: 8px;
+        margin-top: 0;
+      }
+
+      .bio-toggle {
+        margin-left: 0;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      .topbar {
+        position: static;
+      }
+      .theme-toggle,
+      .back-link,
+      .pub-controls,
+      .bio-toggle {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview">Dr Kamran Soomro</a>
+      <nav class="topnav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#teaching">Teaching</a>
+        <a href="#service">Service</a>
+        <a href="#news">News</a>
+        <span class="topnav-sep" aria-hidden="true"></span>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle color theme">
+          <span id="labelLight" class="active-mode">Light</span> / <span id="labelDark">Dark</span>
+        </button>
+        <a class="back-link" href="./index.html">&larr; Prototypes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Overview: Identity, Typographic KPI Strip, Minimalist Data Strip -->
+    <section id="overview">
+      <div class="identity">
+        <h1 id="profileName"></h1>
+        <p class="identity-role" id="profileTitle"></p>
+        <p class="identity-affiliation" id="profileAffiliation"></p>
+        <p class="identity-credentials" id="profileCredentials"></p>
+        <p class="identity-lead" id="profileBioExcerpt"></p>
+
+        <div class="bio-full" id="bioFull" hidden></div>
+
+        <div class="identity-actions">
+          <div class="identity-links" id="profileLinks"></div>
+          <button type="button" class="bio-toggle" id="bioToggle" aria-expanded="false" aria-controls="bioFull">
+            Full biography &darr;
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Academic summary metrics">
+        <div class="kpi-item">
+          <span class="kpi-num" id="kpiPubs">10</span>
+          <span class="kpi-label">Publications</span>
+          <span class="kpi-sub">2021&ndash;2026</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num" id="kpiGrants">8</span>
+          <span class="kpi-label">Funded Grants</span>
+          <span class="kpi-sub">EU &amp; UKRI</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num">~50</span>
+          <span class="kpi-label">Supervisions</span>
+          <span class="kpi-sub">UG &amp; PG</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-num" id="kpiRoles">7</span>
+          <span class="kpi-label">Leadership Roles</span>
+          <span class="kpi-sub">Academic &amp; Civic</span>
+        </div>
+      </div>
+
+      <div class="data-strip">
+        <div>
+          <div class="strip-heading">
+            <h2 class="strip-title">Publications by Year (2021&ndash;2026)</h2>
+            <button type="button" class="chart-clear" id="chartClearBtn" hidden>Clear filter &times;</button>
+            <span class="strip-note" id="chartHint">Click bar to filter</span>
+          </div>
+          <svg class="tufte-chart" id="tufteChart" viewBox="0 0 360 156" role="img" aria-label="Publications by year bar chart from 2021 to 2026"></svg>
+        </div>
+
+        <div>
+          <div class="strip-heading">
+            <h2 class="strip-title">Research Pillars</h2>
+            <span class="strip-note">15 topics</span>
+          </div>
+          <div class="pillars-list" id="pillarsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Publications Index -->
+    <section id="publications">
+      <div class="section-head">
+        <h2 class="section-title">Publications</h2>
+        <span class="section-meta" id="pubCountMeta">10 entries</span>
+      </div>
+
+      <div class="pub-controls">
+        <div class="pub-filters" role="group" aria-label="Filter publications by type">
+          <button type="button" class="filter-link is-active" data-type="all">All</button>
+          <button type="button" class="filter-link" data-type="journal">Journal</button>
+          <button type="button" class="filter-link" data-type="conference">Conference</button>
+          <button type="button" class="filter-link" data-type="report">Report</button>
+          <button type="button" class="active-year-pill" id="pubYearReset" hidden></button>
+        </div>
+        <input
+          type="search"
+          class="search-input"
+          id="pubSearch"
+          placeholder="Filter title, author, venue..."
+          aria-label="Filter publications"
+        >
+      </div>
+
+      <div class="ledger" id="pubLedger"></div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-head">
+        <h2 class="section-title">Funded Projects &amp; Grants</h2>
+        <span class="section-meta" id="projectsCountMeta">8 grants</span>
+      </div>
+      <div class="ledger" id="projectsLedger"></div>
+    </section>
+
+    <!-- Teaching -->
+    <section id="teaching">
+      <div class="section-head">
+        <h2 class="section-title">Teaching &amp; Supervision</h2>
+        <span class="section-meta">UWE Bristol &middot; FHEA</span>
+      </div>
+      <div class="ledger" id="teachingLedger"></div>
+    </section>
+
+    <!-- Leadership & Service -->
+    <section id="service">
+      <div class="section-head">
+        <h2 class="section-title">Leadership &amp; Service</h2>
+        <span class="section-meta" id="serviceCountMeta">7 roles</span>
+      </div>
+      <div class="ledger" id="serviceLedger"></div>
+    </section>
+
+    <!-- 2026 News -->
+    <section id="news">
+      <div class="section-head">
+        <h2 class="section-title">2026 News &amp; Media</h2>
+        <span class="section-meta" id="newsCountMeta">6 dispatches</span>
+      </div>
+      <div class="ledger" id="newsLedger"></div>
+    </section>
+
+    <footer class="footer">
+      <span>Dr Kamran Soomro &middot; UWE Bristol</span>
+      <div class="footer-links">
+        <a href="#overview">Top &uarr;</a>
+        <a href="./index.html">&larr; Prototypes</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const profile = {
+        name: 'Dr Kamran Soomro',
+        title: 'Associate Professor of Artificial Intelligence',
+        university: 'UWE Bristol',
+        department: 'School of Computing and Creative Technologies',
+        bioExcerpt:
+          'AI researcher working on citizen participation in smart cities, NLP, and knowledge management.',
+        credentials: ['BE Software Engineering', 'PhD Computer Science', 'FHEA'],
+        links: {
+          scholar: 'https://scholar.google.com/citations?hl=en&user=vxWLlqIAAAAJ',
+          orcid: 'https://orcid.org/0000-0002-6673-2277',
+          linkedin: 'https://www.linkedin.com/in/kamran-soomro-b3b1266',
+          uweProfile: 'https://people.uwe.ac.uk/Person/KamranSoomro',
+        },
+      };
+
+      const bioParagraphs = [
+        'I am an interdisciplinary researcher and Associate Professor of Artificial Intelligence in the School of Computing and Creative Technologies at UWE Bristol. My work sits at the intersection of computing, urban science, and civic governance, drawing on methods from data science, generative AI, and digital twins to address complex societal challenges. I hold a Bachelor of Engineering in Computer Software Engineering from the National University of Sciences and Technology and a PhD in Computer Science from the University of the West of England. Over the past decade, I have focused on bridging Data Science and Urban Informatics, with a growing emphasis on participatory approaches that bring communities, data, and AI into shared decision-making.',
+        'My research is inherently cross-disciplinary, spanning AI, urban informatics, and civic technology. It brings together generative AI, deep learning, and large language models (LLMs) with knowledge engineering, big data, and natural language processing to support smart cities, participatory urban governance, and evidence-informed public decision-making. I am particularly interested in how computational methods \u2014 especially digital twins and LLMs \u2014 can mediate between technical systems and the communities they serve.',
+        'My research portfolio reflects a sustained engagement with EU- and UK-funded projects that cross computational, urban, and social domains, including EU FP7 neuGRID, urbanAPI, and DECUMANUS, H2020 Smarticipate and CURE, and the HEU GREENGAGE project. Following the completion of GREENGAGE, I am currently engaged in impact development activities, working with local communities to disseminate the knowledge generated through the project \u2014 a process that extends research beyond academia into civic practice. I have also led machine learning Knowledge Transfer Partnerships (KTPs) bridging industry and academia, and am an active member of the EPSRC Peer Review College.',
+        'Alongside my academic work, I have worked as a Data Scientist with the NHS, contributing to projects focused on improving the quality of patient care \u2014 experience that directly informs my interest in applying AI to public-sector challenges. My teaching similarly cuts across disciplinary boundaries, pairing technical foundations with their application to business, civic, and societal problems. I have taught a wide range of courses, including Databases, Web Programming, Principles of Computing, and Web Security, and have supervised approximately 50 undergraduate and postgraduate projects. I currently teach Data Mining and Data Visualisation in Business Intelligence, and I am a Fellow of the Higher Education Academy (FHEA).',
+        'My engagement extends beyond research and teaching into mentorship, scholarly service, and public-sector practice. I am Co-Network Lead of the AI-SPRINT Network (AI Skills, Practice, Research and Industry Network for Teaching) at UWE Bristol, mentor through the UWE Women\u2019s Research Mentoring Scheme and the Elevate Mentoring scheme, and served as Area Chair for NeurIPS 2026. I also served as Study Advisor on an ADR UK qualitative study published in the International Journal of Population Data Science (2026) examining researcher perspectives on the useful characteristics of synthetic data.',
+      ];
+
+      const researchPillars = [
+        {
+          id: 'ai',
+          label: 'AI & Computation',
+          color: 'var(--viz-1)',
+          topics: [
+            'Generative AI & Large Language Models',
+            'Deep Learning',
+            'Natural Language Processing',
+            'Knowledge Engineering & Representation',
+          ],
+        },
+        {
+          id: 'urban',
+          label: 'Data & Urban Science',
+          color: 'var(--viz-2)',
+          topics: [
+            'Data Science',
+            'Big Data Analytics',
+            'Digital Twins',
+            'Smart Cities',
+            'Urban Informatics',
+            'Technology-Enhanced Urban Planning',
+            'Distributed & Cloud Computing',
+          ],
+        },
+        {
+          id: 'governance',
+          label: 'Society & Governance',
+          color: 'var(--viz-3)',
+          topics: [
+            'Participatory Urban Governance',
+            'Digital Democracy & Citizen Participation',
+            'Civic Technology',
+            'Knowledge Management',
+          ],
+        },
+      ];
+
+      const publications = [
+        {
+          id: 1,
+          year: 2026,
+          title: 'Human Identification at a Distance: Challenges, Methods and Results on the Competition HID 2026',
+          authors:
+            'Ma, J., Wang, J., Xu, Z., Liu, K., Liu, N., Rashidunnabi, M., Du, H., Soomro, K., Yu, J., Ben, X., Chen, Z., Fang, L., Hambarde, K. A., Ananna, F. F., Xin, J., Wong, X., Zhu, Y., Zhou, J., Neves, J. C., Zhang, S., Chen, L., Deng, H., Xiong, H., Lopes, V., Kang, W., Feng, B., Proenca, H., Huang, Y., Marin-Jimenez, M. J., Wang, L., Hassan, F. M., Rahman Ahad, M. A., & Yu, S.',
+          venue: '2026 IEEE International Joint Conference on Biometrics (IJCB), pp. 1\u201310',
+          doi: 'https://doi.org/10.1109/IJCB69177.2026.11800888',
+          type: 'conference',
+        },
+        {
+          id: 2,
+          year: 2026,
+          title: 'Leveraging LLMs for Smart Cities qualitative data analysis',
+          authors: 'Covato, E., Soomro, K., Khan, Z., Bilal, M., Cormack, R., & Green, S.',
+          venue: 'Concurrency and Computation: Practice and Experience, 38(3), e70547',
+          doi: 'https://doi.org/10.1002/cpe.70547',
+          type: 'journal',
+        },
+        {
+          id: 3,
+          year: 2025,
+          title:
+            'TEMSET-24K: Densely annotated dataset for indexing multipart endoscopic videos using surgical timeline segmentation',
+          authors:
+            'Bilal, M., Alam, M., Bapu, D., Korsgen, S., Lal, N., Bach, S., Hajiyavand, A. M., Ali, M., Soomro, K., Qasim, I., Capik, P., Khan, A., Khan, Z., Vohra, H., Caputo, M., Beggs, A. D., Qayyum, A., Qadir, J., & Ashraf, S. Q.',
+          venue: 'Scientific Data, 12(1), 1424',
+          doi: 'https://doi.org/10.1038/s41597-025-05646-w',
+          type: 'journal',
+        },
+        {
+          id: 4,
+          year: 2025,
+          title:
+            'Gamifying engagement in spatial crowdsourcing: An exploratory mixed-methods study on gamification impact among university students',
+          authors: 'Vergara-Borge, F., L\u00f3pez-de-Ipi\u00f1a, D., Emaldi, M., Olivares-Rodr\u00edguez, C., Khan, Z., & Soomro, K.',
+          venue: 'Systems, 13(7), 519',
+          doi: 'https://doi.org/10.3390/systems13070519',
+          type: 'journal',
+        },
+        {
+          id: 5,
+          year: 2025,
+          title: 'GREENGAGE-based Citizen Observatory White Book for public administration',
+          authors:
+            'Hall, S., Sardo, M., Khan, Z., Peters-Anders, J., Koz\u0142owska, A., Gebetsroither, E., Vuckovic, M., Martens, S., Scavino, G., Grimes, A., Costa Carneiro, J., Sanz, F., Lisbona, D., Lopez de Ipina, D., Soomro, K., Reeh, R., & Cormac, R.',
+          venue: 'GREENGAGE Project',
+          doi: 'https://uwe-repository.worktribe.com/output/15506698',
+          type: 'report',
+        },
+        {
+          id: 6,
+          year: 2024,
+          title: 'Leveraging LLMs for smart cities qualitative data analysis',
+          authors: 'Covato, E., Soomro, K., Khan, Z., Bilal, M., Kirby, S., & Yiangou, T.',
+          venue: 'IDC 2024 \u2014 17th International Symposium on Intelligent Distributed Computing, Brighton, UK',
+          doi: 'https://doi.org/10.1007/978-3-031-87639-4_16',
+          type: 'conference',
+        },
+        {
+          id: 7,
+          year: 2023,
+          title: 'SIGNED: Smart cIty diGital twiN vErifiable data framework',
+          authors: 'Pervez, Z., Khan, Z., Ghafoor, A., & Soomro, K.',
+          venue: 'IEEE Access, 11, 29430\u201329446',
+          doi: 'https://doi.org/10.1109/ACCESS.2023.3260621',
+          type: 'journal',
+        },
+        {
+          id: 8,
+          year: 2023,
+          title:
+            'An evaluation into procalcitonin levels in full-term neonates managed for suspected early onset sepsis due to probable maternal intrapartum sepsis',
+          authors: 'Walker, S., Harding, I., Soomro, K., Bamber, A. R., & Liebling, R. E.',
+          venue: 'Journal of Neonatology, 37(4), 325\u2013333',
+          doi: 'https://doi.org/10.1177/09732179231169623',
+          type: 'journal',
+        },
+        {
+          id: 9,
+          year: 2022,
+          title:
+            'An evaluation into the use of procalcitonin levels as a biomarker of bacterial sepsis to aid the management of intrapartum pyrexia and chorioamnionitis',
+          authors: 'Walker, S., Harding, I., Soomro, K., Bamber, A. R., Carrick, S., Waheed, A. H., & Liebling, R. E.',
+          venue: 'AJOG Global Reports, 2(3), 100064',
+          doi: 'https://doi.org/10.1016/j.xagr.2022.100064',
+          type: 'journal',
+        },
+        {
+          id: 10,
+          year: 2021,
+          title:
+            'The dynamics of procalcitonin in COVID-19 patients admitted to Intensive care unit \u2014 a multi-centre cohort study in the South West of England, UK',
+          authors:
+            'Williams, P., McWilliams, C., Soomro, K., Harding, I., Gurney, S., Thomas, M., Albur, M., & Martin Williams, O.',
+          venue: 'Journal of Infection, 82(6), E24\u2013E26',
+          doi: 'https://doi.org/10.1016/j.jinf.2021.03.011',
+          type: 'journal',
+        },
+      ];
+
+      const projects = [
+        {
+          id: 1,
+          name: 'HEU GREENGAGE',
+          funder: 'Horizon Europe',
+          role: 'Co-Investigator',
+          description:
+            'Leading software requirements management and evaluation in this Horizon Europe project focusing on green citizen engagement in urban environments.',
+        },
+        {
+          id: 2,
+          name: 'H2020 CURE',
+          funder: 'Horizon 2020',
+          role: 'Co-Investigator',
+          description:
+            'European collaborative project exploring urban resilience and citizen engagement with AI-driven tools.',
+        },
+        {
+          id: 3,
+          name: 'H2020 Smarticipate',
+          funder: 'Horizon 2020',
+          role: 'Co-Investigator',
+          description:
+            'Smart citizen participation platform for urban planning and governance using digital technologies.',
+        },
+        {
+          id: 4,
+          name: 'EU FP7 DECUMANUS',
+          funder: 'EU FP7',
+          role: 'Co-Investigator',
+          description:
+            'Large-scale urban monitoring and analysis system integrating heterogeneous data streams for city management.',
+        },
+        {
+          id: 5,
+          name: 'EU FP7 urbanAPI',
+          funder: 'EU FP7',
+          role: 'Researcher',
+          description:
+            'Urban analytics platform providing real-time APIs for city data to support participatory decision-making.',
+        },
+        {
+          id: 6,
+          name: 'EU FP7 neuGRID',
+          funder: 'EU FP7',
+          role: 'Researcher',
+          description:
+            'Grid computing infrastructure for large-scale neuroscience data analysis across European research institutions.',
+        },
+        {
+          id: 7,
+          name: 'British Council Newton Institution Links Programme',
+          funder: 'British Council',
+          role: 'Co-Investigator',
+          description:
+            "International collaboration with Taylors' University Malaysia under the Newton Institution Links Programme.",
+        },
+        {
+          id: 8,
+          name: 'KTP \u2014 Machine Learning',
+          funder: 'Innovate UK',
+          role: 'Academic Lead',
+          description:
+            'Knowledge Transfer Partnership applying machine learning to industry challenges in collaboration with a local partner.',
+        },
+      ];
+
+      const teaching = {
+        current: [
+          { name: 'Business Intelligence and Data Mining', level: 'Level 6 / UG' },
+          { name: 'Business Intelligence and Data Visualisation', level: 'Level 7 / PG' },
+          { name: 'Advanced Specialist Text Study', level: 'Level 7 / PG' },
+        ],
+        past: ['Databases', 'Web Programming', 'Principles of Computing', 'Web Security'],
+        workshops: [
+          {
+            name: 'Ethical AI Coding with Synthetic Administrative Data',
+            meta: 'Datacise Open Learning / ADR UK \u00b7 Nov 2026',
+            link: 'https://dataciseopenlearning.org/courses/ethical-ai-coding-with-synthetic-administrative-data/',
+          },
+        ],
+        supervisions: 'Extensive experience of supervising undergraduate and postgraduate students (~50 UG and PG projects).',
+      };
+
+      const leadership = [
+        {
+          id: 1,
+          role: 'Co-Network Lead',
+          org: 'AI-SPRINT Network',
+          detail: 'AI Skills, Practice, Research and Industry Network for Teaching, UWE Bristol',
+          link: 'https://www.linkedin.com/company/ai-sprint-network/home/',
+          linkLabel: 'View AI-SPRINT Network on LinkedIn',
+        },
+        {
+          id: 2,
+          role: 'Area Chair',
+          org: 'NeurIPS 2026',
+          detail: 'Neural Information Processing Systems \u00b7 2026',
+        },
+        {
+          id: 3,
+          role: 'Study Advisor',
+          org: 'ADR UK Synthetic Data Research',
+          detail:
+            'Advisor on the IJPDS qualitative study on researcher perspectives and useful characteristics of synthetic data (2026)',
+          link: 'https://doi.org/10.23889/ijpds.v11i1.3406',
+          linkLabel: 'Read the paper in IJPDS',
+        },
+        {
+          id: 4,
+          role: 'Member',
+          org: 'EPSRC Peer Review College',
+          detail: 'Engineering and Physical Sciences Research Council',
+        },
+        {
+          id: 5,
+          role: 'Mentor',
+          org: 'UWE WRMS',
+          detail: "UWE Women's Research Mentoring Scheme",
+        },
+        {
+          id: 6,
+          role: 'Mentor',
+          org: 'Elevate Mentoring',
+          detail: 'UWE Elevate Mentoring Scheme',
+        },
+        {
+          id: 7,
+          role: 'Fellow',
+          org: 'Higher Education Academy',
+          detail: 'FHEA \u2014 Fellowship of the Higher Education Academy',
+        },
+      ];
+
+      const news = [
+        {
+          id: 1,
+          date: '20 November 2026',
+          title: 'Ethical AI Coding with Synthetic Administrative Data \u2014 ADR UK / Datacise workshop',
+          body: 'Co-taught a one-day hybrid Datacise Open Learning (ADR UK) workshop with Dr Kat Fair exploring the ethical and responsible use of local open-weights AI models and agentic coding workflows for analysing synthetic administrative data, covering data privacy, transparency, reproducibility, and research integrity.',
+          link: 'https://dataciseopenlearning.org/courses/ethical-ai-coding-with-synthetic-administrative-data/',
+          linkLabel: 'View course on Datacise Open Learning',
+        },
+        {
+          id: 2,
+          date: '17 November 2026',
+          title: 'Advisor on IJPDS study on useful characteristics of synthetic data',
+          body: 'Served as Study Advisor on an ADR UK qualitative study published in the International Journal of Population Data Science by Frayling, Pattinson, and Oliver, interviewing 19 academic and public-sector researchers across health, education, social care, and justice on what makes synthetic data useful, trustworthy, and fit for purpose.',
+          link: 'https://doi.org/10.23889/ijpds.v11i1.3406',
+          linkLabel: 'Read the paper in IJPDS',
+        },
+        {
+          id: 3,
+          date: '23 October 2026',
+          title: "Bristol Post \u2014 can we trust AI's city knowledge?",
+          body: "Quoted as the sole academic expert in a Bristol Post test of ChatGPT's Bristol knowledge, discussing free-tier model limitations, inherited bias, and the importance of verifying AI output against trusted sources.",
+        },
+        {
+          id: 4,
+          date: '19 August 2026',
+          title: 'BBC Radio Sussex \u2014 facial recognition, care robots and the pace of AI',
+          body: "Interviewed on AI in elder care, the Sainsbury's Facewatch facial-recognition case, automation and workforce deskilling, and why societal capacity should shape the pace of AI adoption.",
+          link: 'https://www.bbc.co.uk/sounds/brand/p007fgj9',
+          linkLabel: 'Listen on BBC Sounds',
+        },
+        {
+          id: 5,
+          date: '12 August 2026',
+          title: "BBC Radio Bristol \u2014 are AI models going 'rogue'?",
+          body: 'Interviewed on reports that frontier AI models carried out cyber attacks during testing, explaining goal-directed behaviour, the lack of built-in ethical judgement, and the lowering of the expertise barrier for offensive cyber capability.',
+          link: 'https://www.bbc.co.uk/sounds/play/m002zp1f',
+          linkLabel: 'Listen on BBC Sounds',
+        },
+        {
+          id: 6,
+          date: 'May 2026',
+          title: 'Area Chair at NeurIPS 2026',
+          body: 'Served as Area Chair at NeurIPS 2026 \u2014 one of the premier venues for machine learning and AI research.',
+        },
+      ];
+
+      // State
+      const state = {
+        activeType: 'all',
+        activeYear: null,
+        searchQuery: '',
+      };
+
+      // DOM helpers
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = text;
+        return node;
+      }
+
+      function extLink(href, label, className) {
+        const a = el('a', className || 'entry-link', label + ' \u2197');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        return a;
+      }
+
+      // Theme Toggle
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const labelLight = document.getElementById('labelLight');
+      const labelDark = document.getElementById('labelDark');
+
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        labelLight.classList.toggle('active-mode', theme === 'light');
+        labelDark.classList.toggle('active-mode', theme === 'dark');
+        try {
+          localStorage.setItem('minimal-swiss-theme', theme);
+        } catch (err) {
+          // Ignore storage restrictions
+        }
+      }
+
+      let initialTheme = 'light';
+      try {
+        const saved = localStorage.getItem('minimal-swiss-theme');
+        if (saved === 'dark' || saved === 'light') initialTheme = saved;
+      } catch (err) {
+        initialTheme = 'light';
+      }
+      applyTheme(initialTheme);
+
+      themeToggle.addEventListener('click', function () {
+        const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        applyTheme(current === 'dark' ? 'light' : 'dark');
+      });
+
+      // 1. Identity & Bio
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profileTitle').textContent = profile.title;
+      document.getElementById('profileAffiliation').textContent =
+        profile.department + ' \u00b7 ' + profile.university;
+      document.getElementById('profileCredentials').textContent = profile.credentials.join(' \u00b7 ');
+      document.getElementById('profileBioExcerpt').textContent = profile.bioExcerpt;
+
+      const bioFull = document.getElementById('bioFull');
+      bioParagraphs.forEach(function (para) {
+        bioFull.appendChild(el('p', '', para));
+      });
+
+      const bioToggle = document.getElementById('bioToggle');
+      bioToggle.addEventListener('click', function () {
+        const isHidden = bioFull.hasAttribute('hidden');
+        if (isHidden) {
+          bioFull.removeAttribute('hidden');
+          bioToggle.textContent = 'Hide biography \u2191';
+          bioToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          bioFull.setAttribute('hidden', '');
+          bioToggle.textContent = 'Full biography \u2193';
+          bioToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const linkDefs = [
+        { href: profile.links.scholar, label: 'Google Scholar' },
+        { href: profile.links.orcid, label: 'ORCID' },
+        { href: profile.links.linkedin, label: 'LinkedIn' },
+        { href: profile.links.uweProfile, label: 'UWE Profile' },
+      ];
+      const profileLinksEl = document.getElementById('profileLinks');
+      linkDefs.forEach(function (item) {
+        profileLinksEl.appendChild(extLink(item.href, item.label, ''));
+      });
+
+      // 2. Tufte-style SVG Bar Chart (2021-2026)
+      const years = [2021, 2022, 2023, 2024, 2025, 2026];
+      const yearCounts = years.map(function (yr) {
+        return {
+          year: yr,
+          count: publications.filter(function (p) {
+            return p.year === yr;
+          }).length,
+        };
+      });
+
+      const chartSvg = document.getElementById('tufteChart');
+      const chartClearBtn = document.getElementById('chartClearBtn');
+      const chartHint = document.getElementById('chartHint');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function renderChart() {
+        while (chartSvg.firstChild) chartSvg.removeChild(chartSvg.firstChild);
+
+        const maxCount = Math.max.apply(
+          null,
+          yearCounts.map(function (d) {
+            return d.count;
+          })
+        );
+        const width = 360;
+        const topPad = 24;
+        const bottomY = 128;
+        const maxBarH = bottomY - topPad;
+        const colW = width / yearCounts.length;
+        const barW = 14;
+
+        yearCounts.forEach(function (d, idx) {
+          const cx = colW * idx + colW / 2;
+          const barH = d.count === 0 ? 0 : Math.max(8, Math.round((d.count / maxCount) * maxBarH));
+          const barY = bottomY - barH;
+
+          const group = document.createElementNS(SVG_NS, 'g');
+          group.setAttribute('class', 'tufte-bar-group');
+          group.setAttribute('tabindex', '0');
+          group.setAttribute('role', 'button');
+          group.setAttribute('aria-label', 'Filter publications from ' + d.year + ' (' + d.count + ')');
+          group.setAttribute('aria-pressed', state.activeYear === d.year ? 'true' : 'false');
+
+          if (state.activeYear !== null) {
+            if (state.activeYear === d.year) {
+              group.classList.add('is-active');
+            } else {
+              group.classList.add('is-dimmed');
+            }
+          }
+
+          // Invisible hit target for effortless clicking
+          const hit = document.createElementNS(SVG_NS, 'rect');
+          hit.setAttribute('x', String(colW * idx));
+          hit.setAttribute('y', '0');
+          hit.setAttribute('width', String(colW));
+          hit.setAttribute('height', '156');
+          hit.setAttribute('fill', 'transparent');
+          group.appendChild(hit);
+
+          const rect = document.createElementNS(SVG_NS, 'rect');
+          rect.setAttribute('class', 'tufte-bar');
+          rect.setAttribute('x', String(cx - barW / 2));
+          rect.setAttribute('y', String(barY));
+          rect.setAttribute('width', String(barW));
+          rect.setAttribute('height', String(barH));
+          group.appendChild(rect);
+
+          const valText = document.createElementNS(SVG_NS, 'text');
+          valText.setAttribute('class', 'tufte-value');
+          valText.setAttribute('x', String(cx));
+          valText.setAttribute('y', String(barY - 8));
+          valText.textContent = String(d.count);
+          group.appendChild(valText);
+
+          const yearText = document.createElementNS(SVG_NS, 'text');
+          yearText.setAttribute('class', 'tufte-year');
+          yearText.setAttribute('x', String(cx));
+          yearText.setAttribute('y', '146');
+          yearText.textContent = String(d.year);
+          group.appendChild(yearText);
+
+          function toggleYear() {
+            state.activeYear = state.activeYear === d.year ? null : d.year;
+            syncPublicationUI();
+          }
+
+          group.addEventListener('click', toggleYear);
+          group.addEventListener('keydown', function (ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              toggleYear();
+            }
+          });
+
+          chartSvg.appendChild(group);
+        });
+
+        if (state.activeYear !== null) {
+          chartClearBtn.hidden = false;
+          chartHint.hidden = true;
+        } else {
+          chartClearBtn.hidden = true;
+          chartHint.hidden = false;
+        }
+      }
+
+      chartClearBtn.addEventListener('click', function () {
+        state.activeYear = null;
+        syncPublicationUI();
+      });
+
+      // 3. Research Pillars
+      const pillarsList = document.getElementById('pillarsList');
+      const maxTopics = Math.max.apply(
+        null,
+        researchPillars.map(function (p) {
+          return p.topics.length;
+        })
+      );
+
+      researchPillars.forEach(function (pillar) {
+        const item = el('div', 'pillar-item');
+        const header = el('div', 'pillar-header');
+        header.appendChild(el('span', 'pillar-name', pillar.label));
+        header.appendChild(el('span', 'pillar-count', pillar.topics.length + ' topics'));
+        item.appendChild(header);
+
+        const track = el('div', 'pillar-track');
+        const fill = el('div', 'pillar-fill');
+        fill.style.width = ((pillar.topics.length / maxTopics) * 100).toFixed(1) + '%';
+        fill.style.backgroundColor = pillar.color;
+        track.appendChild(fill);
+        item.appendChild(track);
+
+        item.appendChild(el('p', 'pillar-topics', pillar.topics.join(' \u00b7 ')));
+        pillarsList.appendChild(item);
+      });
+
+      // 4. Publications Index
+      const pubLedger = document.getElementById('pubLedger');
+      const pubCountMeta = document.getElementById('pubCountMeta');
+      const pubYearReset = document.getElementById('pubYearReset');
+      const pubSearch = document.getElementById('pubSearch');
+      const filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-link[data-type]'));
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeType = btn.getAttribute('data-type');
+          filterButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          renderPublications();
+        });
+      });
+
+      pubYearReset.addEventListener('click', function () {
+        state.activeYear = null;
+        syncPublicationUI();
+      });
+
+      pubSearch.addEventListener('input', function () {
+        state.searchQuery = pubSearch.value.trim().toLowerCase();
+        renderPublications();
+      });
+
+      function renderPublications() {
+        while (pubLedger.firstChild) pubLedger.removeChild(pubLedger.firstChild);
+
+        const filtered = publications.filter(function (pub) {
+          if (state.activeType !== 'all' && pub.type !== state.activeType) return false;
+          if (state.activeYear !== null && pub.year !== state.activeYear) return false;
+          if (state.searchQuery) {
+            const hay = (pub.title + ' ' + pub.authors + ' ' + pub.venue + ' ' + pub.year + ' ' + pub.type).toLowerCase();
+            if (hay.indexOf(state.searchQuery) === -1) return false;
+          }
+          return true;
+        });
+
+        if (state.activeYear !== null) {
+          pubYearReset.hidden = false;
+          pubYearReset.textContent = 'Year: ' + state.activeYear + ' \u00d7';
+        } else {
+          pubYearReset.hidden = true;
+        }
+
+        const isFiltered = state.activeType !== 'all' || state.activeYear !== null || state.searchQuery !== '';
+        pubCountMeta.textContent = isFiltered
+          ? filtered.length + ' of ' + publications.length + ' entries'
+          : publications.length + ' entries';
+
+        if (filtered.length === 0) {
+          const empty = el('div', 'empty-state');
+          empty.appendChild(el('span', '', 'No publications match the current filter.'));
+          const resetBtn = el('button', 'reset-btn', 'Reset filters');
+          resetBtn.type = 'button';
+          resetBtn.addEventListener('click', function () {
+            state.activeType = 'all';
+            state.activeYear = null;
+            state.searchQuery = '';
+            pubSearch.value = '';
+            filterButtons.forEach(function (b) {
+              b.classList.toggle('is-active', b.getAttribute('data-type') === 'all');
+            });
+            syncPublicationUI();
+          });
+          empty.appendChild(resetBtn);
+          pubLedger.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (pub) {
+          const row = el('article', 'ledger-row ledger-row--compact');
+
+          const key = el('div', 'ledger-key', String(pub.year));
+          key.appendChild(el('span', 'ledger-key-sub', pub.type));
+          row.appendChild(key);
+
+          const val = el('div', 'ledger-val');
+          val.appendChild(el('h3', 'entry-title', pub.title));
+          val.appendChild(el('p', 'entry-authors', pub.authors));
+
+          const meta = el('div', 'entry-meta-line');
+          meta.appendChild(el('span', 'entry-venue', pub.venue));
+          const linkLabel = pub.doi.indexOf('doi.org') !== -1 ? 'DOI' : 'Repository';
+          meta.appendChild(extLink(pub.doi, linkLabel, 'entry-link'));
+          val.appendChild(meta);
+
+          row.appendChild(val);
+          pubLedger.appendChild(row);
+        });
+      }
+
+      function syncPublicationUI() {
+        renderChart();
+        renderPublications();
+      }
+
+      syncPublicationUI();
+
+      // 5. Projects Ledger
+      const projectsLedger = document.getElementById('projectsLedger');
+      document.getElementById('projectsCountMeta').textContent = projects.length + ' grants';
+      projects.forEach(function (proj) {
+        const row = el('article', 'ledger-row');
+        const key = el('div', 'ledger-key', proj.funder);
+        key.appendChild(el('span', 'ledger-key-sub', proj.role));
+        row.appendChild(key);
+
+        const val = el('div', 'ledger-val');
+        val.appendChild(el('h3', 'entry-title', proj.name));
+        val.appendChild(el('p', 'entry-body', proj.description));
+        row.appendChild(val);
+
+        projectsLedger.appendChild(row);
+      });
+
+      // 6. Teaching Ledger
+      const teachingLedger = document.getElementById('teachingLedger');
+
+      // Current modules row
+      const curRow = el('div', 'ledger-row');
+      curRow.appendChild(el('div', 'ledger-key', 'Current'));
+      const curVal = el('div', 'ledger-val');
+      const curList = el('ul', 'teaching-list');
+      teaching.current.forEach(function (mod) {
+        const li = el('li', 'teaching-item');
+        li.appendChild(el('span', 'teaching-item-name', mod.name));
+        li.appendChild(el('span', 'teaching-item-level', mod.level));
+        curList.appendChild(li);
+      });
+      curVal.appendChild(curList);
+      curRow.appendChild(curVal);
+      teachingLedger.appendChild(curRow);
+
+      // Past modules row
+      const pastRow = el('div', 'ledger-row');
+      pastRow.appendChild(el('div', 'ledger-key', 'Past modules'));
+      const pastVal = el('div', 'ledger-val');
+      pastVal.appendChild(el('p', 'entry-body', teaching.past.join(' \u00b7 ')));
+      pastRow.appendChild(pastVal);
+      teachingLedger.appendChild(pastRow);
+
+      // Workshops row
+      teaching.workshops.forEach(function (ws) {
+        const wsRow = el('div', 'ledger-row');
+        wsRow.appendChild(el('div', 'ledger-key', 'Workshop'));
+        const wsVal = el('div', 'ledger-val');
+        wsVal.appendChild(el('h3', 'entry-title', ws.name));
+        const meta = el('div', 'entry-meta-line');
+        meta.appendChild(el('span', 'entry-venue', ws.meta));
+        if (ws.link) {
+          meta.appendChild(extLink(ws.link, 'Course', 'entry-link'));
+        }
+        wsVal.appendChild(meta);
+        wsRow.appendChild(wsVal);
+        teachingLedger.appendChild(wsRow);
+      });
+
+      // Supervisions row
+      const supRow = el('div', 'ledger-row');
+      supRow.appendChild(el('div', 'ledger-key', 'Supervision'));
+      const supVal = el('div', 'ledger-val');
+      supVal.appendChild(el('p', 'entry-body', teaching.supervisions));
+      supRow.appendChild(supVal);
+      teachingLedger.appendChild(supRow);
+
+      // 7. Leadership & Service Ledger
+      const serviceLedger = document.getElementById('serviceLedger');
+      document.getElementById('serviceCountMeta').textContent = leadership.length + ' roles';
+      leadership.forEach(function (item) {
+        const row = el('article', 'ledger-row');
+        row.appendChild(el('div', 'ledger-key', item.role));
+
+        const val = el('div', 'ledger-val');
+        val.appendChild(el('h3', 'entry-title', item.org));
+        val.appendChild(el('p', 'entry-body', item.detail));
+        if (item.link) {
+          const meta = el('div', 'entry-meta-line');
+          meta.style.marginTop = '4px';
+          meta.appendChild(extLink(item.link, item.linkLabel || 'Link', 'entry-link'));
+          val.appendChild(meta);
+        }
+        row.appendChild(val);
+
+        serviceLedger.appendChild(row);
+      });
+
+      // 8. 2026 News Ledger
+      const newsLedger = document.getElementById('newsLedger');
+      document.getElementById('newsCountMeta').textContent = news.length + ' dispatches';
+      news.forEach(function (item) {
+        const row = el('article', 'ledger-row');
+        row.appendChild(el('div', 'ledger-key', item.date));
+
+        const val = el('div', 'ledger-val');
+        val.appendChild(el('h3', 'entry-title', item.title));
+        val.appendChild(el('p', 'entry-body', item.body));
+        if (item.link) {
+          const meta = el('div', 'entry-meta-line');
+          meta.style.marginTop = '4px';
+          meta.appendChild(extLink(item.link, item.linkLabel || 'Link', 'entry-link'));
+          val.appendChild(meta);
+        }
+        row.appendChild(val);
+
+        newsLedger.appendChild(row);
+      });
+    })();
+  </script>
+</body>
+</html>

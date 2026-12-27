@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr Kamran Soomro — Minimalist Data Dashboard Prototypes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       Ultra-Minimalist Prototypes Gallery & Launcher Index
+       Exact Design Tokens: oklch hue-288 purple palette & Manrope/JetBrains Mono
+       Philosophy: Flat cards, 1px hairline borders, zero drop shadows, generous whitespace.
+       ============================================================ */
+    :root {
+      --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --purple-dark: oklch(0.20 0.10 288);
+      --purple-mid: oklch(0.36 0.12 288);
+      --purple-accent: oklch(0.55 0.18 288);
+      --purple-light: oklch(0.93 0.032 288);
+      --purple-faint: oklch(0.976 0.013 288);
+
+      --bg-canvas: oklch(0.985 0.006 288);
+      --bg-surface: #ffffff;
+      --bg-subtle: oklch(0.968 0.012 288);
+      --bg-hover: oklch(0.94 0.025 288);
+      --bg-header: oklch(0.20 0.10 288);
+
+      --border: oklch(0.90 0.015 288);
+      --border-strong: oklch(0.78 0.03 288);
+
+      --text-primary: oklch(0.16 0.018 288);
+      --text-secondary: oklch(0.36 0.022 288);
+      --text-muted: oklch(0.52 0.016 288);
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 6px;
+      /* Zero drop shadows per ultra-minimalist brief */
+      --shadow-card: none;
+      --shadow-card-hover: none;
+    }
+
+    [data-theme='dark'] {
+      --purple-dark: oklch(0.16 0.07 288);
+      --purple-mid: oklch(0.72 0.13 288);
+      --purple-accent: oklch(0.72 0.16 288);
+      --purple-light: oklch(0.24 0.05 288);
+      --purple-faint: oklch(0.18 0.035 288);
+
+      --bg-canvas: oklch(0.13 0.025 288);
+      --bg-surface: oklch(0.17 0.032 288);
+      --bg-subtle: oklch(0.21 0.04 288);
+      --bg-hover: oklch(0.26 0.048 288);
+      --bg-header: oklch(0.15 0.05 288);
+
+      --border: oklch(0.28 0.035 288);
+      --border-strong: oklch(0.42 0.05 288);
+
+      --text-primary: oklch(0.95 0.01 288);
+      --text-secondary: oklch(0.80 0.015 288);
+      --text-muted: oklch(0.64 0.015 288);
+      --shadow-card: none;
+      --shadow-card-hover: none;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Minimalist Header */
+    header {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      padding: 2rem 3rem;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .badge-system {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--purple-accent);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-left: 0.25rem;
+    }
+    .theme-toggle {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 0.4rem 0.8rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .theme-toggle:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    /* Main Container with Generous Whitespace */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 3rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    .intro-section {
+      margin-bottom: 4rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2.5rem;
+    }
+    .intro-section h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+    }
+    .intro-section p {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      max-width: 800px;
+      line-height: 1.7;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Primary 3 Minimalist Prototypes Grid */
+    .primary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+      margin-bottom: 5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .card-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--purple-accent);
+    }
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+    .btn-launch {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.15s;
+    }
+    .btn-launch:hover {
+      color: var(--purple-accent);
+      text-decoration: none;
+    }
+    .file-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* Secondary Quiet Links Strip at Bottom */
+    .secondary-section {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 2rem 2.5rem;
+    }
+    .secondary-section h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .quiet-links-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .quiet-link {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: all 0.15s;
+    }
+    .quiet-link:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      text-decoration: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 3rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 2rem 1.5rem; }
+      header { padding: 1.5rem; }
+      footer { padding: 1.5rem; }
+      .primary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="badge-system">OKLCH Hue-288</span>
+        <h1>Dr Kamran Soomro — Data Dashboard Prototypes</h1>
+      </div>
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span> <span id="themeText">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro-section">
+      <h2>Minimalist Data Dashboard Portfolio</h2>
+      <p>Clean, borderless, and high-density academic and executive interfaces designed for rigorous analytical review. Featuring exact typography in <code>Manrope</code> and <code>JetBrains Mono</code> with cohesive <code>oklch</code> hue-288 purple palette styling.</p>
+    </div>
+
+    <!-- Primary 3 Minimalist Prototypes -->
+    <div class="section-label">Primary Minimalist Prototypes (Featured)</div>
+    <div class="primary-grid">
+      <!-- Prototype 1 -->
+      <div class="card">
+        <div>
+          <div class="card-meta">
+            <span class="card-num">01 / SWISS</span>
+            <span class="card-tag">Editorial Ledger</span>
+          </div>
+          <h3>Swiss Typographic Ledger</h3>
+          <p>Borderless editorial layout with hairline rules, Tufte-style minimal bar chart, and ruled academic index.</p>
+        </div>
+        <div class="card-footer">
+          <span class="file-pill">minimal-swiss.html</span>
+          <a href="./minimal-swiss.html" class="btn-launch">Explore ↗</a>
+        </div>
+      </div>
+
+      <!-- Prototype 2 -->
+      <div class="card">
+        <div>
+          <div class="card-meta">
+            <span class="card-num">02 / SIDEBAR</span>
+            <span class="card-tag">Split-Sidebar Index</span>
+          </div>
+          <h3>Calm Split-Sidebar Index</h3>
+          <p>Quiet sticky left navigation rail paired with an airy single-column research canvas and micro-charts.</p>
+        </div>
+        <div class="card-footer">
+          <span class="file-pill">minimal-sidebar.html</span>
+          <a href="./minimal-sidebar.html" class="btn-launch">Explore ↗</a>
+        </div>
+      </div>
+
+      <!-- Prototype 3 -->
+      <div class="card">
+        <div>
+          <div class="card-meta">
+            <span class="card-num">03 / PAPER</span>
+            <span class="card-tag">Quiet Bento Paper</span>
+          </div>
+          <h3>Quiet Bento Paper</h3>
+          <p>Flat, shadow-free surface cards with a clean segmented tab control and minimal lollipop publication chart.</p>
+        </div>
+        <div class="card-footer">
+          <span class="file-pill">minimal-paper.html</span>
+          <a href="./minimal-paper.html" class="btn-launch">Explore ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary Quiet Links Strip at Bottom -->
+    <div class="secondary-section">
+      <h3>Earlier Full-Density Prototypes</h3>
+      <div class="quiet-links-strip">
+        <a href="./bento-executive.html" class="quiet-link">bento-executive.html ↗</a>
+        <a href="./research-telemetry.html" class="quiet-link">research-telemetry.html ↗</a>
+        <a href="./editorial-portal.html" class="quiet-link">editorial-portal.html ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Dr Kamran Soomro CV Data Dashboard Prototypes &bull; OKLCH Hue-288 &bull; Manrope + JetBrains Mono
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      
+      const icon = document.getElementById('themeIcon');
+      const text = document.getElementById('themeText');
+      if (newTheme === 'dark') {
+        icon.textContent = '☀️';
+        text.textContent = 'Light';
+      } else {
+        icon.textContent = '🌙';
+        text.textContent = 'Dark';
+      }
+      localStorage.setItem('cv_minimal_gallery_theme', newTheme);
+    }
+
+    const savedTheme = localStorage.getItem('cv_minimal_gallery_theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      if (savedTheme === 'dark') {
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeText').textContent = 'Light';
+      }
+    }
+  </script>
+</body>
+</html>
